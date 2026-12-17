@@ -28,3 +28,7 @@ PENTING TENTANG PENGHAPUSAN & DATA
 Sebelum memilih “Hapus semua laporan”, buat cadangan melalui Laporan > Cadangkan JSON jika data mungkin diperlukan lagi. Penghapusan semua laporan bersifat permanen pada perangkat ini sampai dipulihkan dari cadangan. Data disimpan lokal di browser/perangkat (localStorage), tidak otomatis tersinkron ke perangkat lain.
 
 Aplikasi ini adalah PWA, bukan file IPA/App Store.
+
+
+CATATAN PEMBARUAN DESAIN v5
+Dashboard sekarang menggunakan layout hijau-matcha dengan logo panda, kartu statistik berikon, pemilih tanggal, dan panel aktivitas/laba. Service worker v5 memakai strategi network-first untuk halaman HTML agar update GitHub Pages lebih cepat terbaca. Unggah ulang seluruh isi ZIP ke root repository, jangan hanya index.html.
