@@ -1,11 +1,24 @@
-HELLO.MATCHA Kasir untuk iPhone (PWA)
+MATCHÉ / HELLO.MATCHA KASIR — PWA iPhone
 
-Isi folder ini adalah source aplikasi web offline. Agar bisa dipasang di iPhone sebagai ikon aplikasi:
-1. Unggah seluruh isi folder ke hosting HTTPS (misalnya GitHub Pages).
-2. Buka alamat situs tersebut melalui Safari di iPhone.
-3. Tekan tombol Bagikan -> Add to Home Screen / Tambahkan ke Layar Utama.
-4. Buka ikon HELLO.MATCHA dari Home Screen. Setelah pertama kali dimuat, aplikasi dapat bekerja offline.
+CARA MEMASANG / MEMPERBARUI
+1. Ekstrak ZIP ini.
+2. Unggah seluruh isi folder (termasuk logo.webp, index.html, sw.js, manifest, ikon, dan foto produk) ke root repository GitHub Pages.
+3. Jika diminta, pilih Replace files / commit perubahan ke branch main.
+4. Tunggu GitHub Pages selesai menerbitkan perubahan.
+5. Buka situs di Safari dan refresh. Jika aplikasi masih menampilkan versi lama, tutup tab Safari lalu buka kembali; service worker versi baru akan mengganti cache lama.
+6. Untuk memasang sebagai aplikasi iPhone: Safari > Bagikan > Tambahkan ke Layar Utama.
 
-Data transaksi, produk, dan pengeluaran disimpan secara lokal di browser iPhone (localStorage). Jangan hapus data Safari atau aplikasi sebelum membuat cadangan melalui menu Laporan.
+FITUR
+- Dashboard omzet, gelas terjual, transaksi, pengeluaran, dan estimasi laba.
+- Kasir dengan keranjang, tambah/kurangi jumlah, metode pembayaran Tunai/QRIS/Transfer.
+- Kelola produk: tambah, edit, hapus harga dan modal.
+- Kelola pengeluaran dan hapus catatan pengeluaran.
+- Laporan seluruh transaksi, filter tanggal, ekspor CSV.
+- Hapus satu transaksi atau seluruh riwayat dengan konfirmasi; angka laporan otomatis dihitung ulang.
+- Cadangkan data ke JSON dan pulihkan dari file JSON.
+- Desain baru MATCHÉ, logo panda, animasi latar ringan, dan tampilan responsif.
 
-Ini belum berupa file IPA/App Store. PWA dipilih karena dapat dipasang di Home Screen tanpa proses signing App Store.
+PENTING TENTANG DATA
+Data tersimpan lokal di browser/perangkat (localStorage), bukan otomatis tersinkron ke perangkat lain. Sebelum mengganti aplikasi, hapus data browser, atau pindah perangkat, buka Laporan > Cadangkan JSON. Pulihkan cadangan melalui Laporan > Pulihkan JSON.
+
+Aplikasi ini adalah PWA, bukan file IPA/App Store.
