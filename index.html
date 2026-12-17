@@ -27,6 +27,27 @@ main{padding:17px 14px 22px;max-width:620px}.dashboard-heading{display:flex;just
 @media(max-width:390px){.brandlogo{width:145px;height:116px}.brand{font-size:19px}.headernote{font-size:9px}.stat{gap:6px;padding:9px 7px}.stat-icon{width:33px;height:33px;flex-basis:33px;font-size:17px}.stat b{font-size:15px}.dashboard-heading h2{font-size:18px}}
 @media(min-width:650px){.brandlogo{width:190px;height:140px}.brand{font-size:26px}.stats{gap:11px}}
 
+
+/* MATCHA v4: visible motion layer (decorations sit above page background, below content) */
+.ambient{z-index:0}
+header.hero,main{position:relative;z-index:1}
+.hero-leaf{z-index:2;transform-origin:center;animation:leafDrift 3.8s ease-in-out infinite}
+.leaf-two{animation-delay:-1.9s}
+@keyframes leafDrift{0%,100%{transform:translate3d(0,0,0) rotate(-12deg) scale(1);opacity:.58}50%{transform:translate3d(-12px,-10px,0) rotate(18deg) scale(1.18);opacity:1}}
+.brandlogo{animation:mascotBob 2.8s ease-in-out infinite!important;will-change:transform}
+@keyframes mascotBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-11px) rotate(2deg)}}
+.bubble{width:17px;height:17px;background:radial-gradient(circle at 35% 30%,#fff9,#c7e99b99 60%,#9dc96b55);box-shadow:0 0 12px #a8cf6a55}
+.bubble:nth-child(2n){width:11px;height:11px}
+.stat-icon{animation:iconPop 3.2s ease-in-out infinite;transform-origin:50% 60%}
+.stat:nth-child(2) .stat-icon{animation-delay:-.8s}
+.stat:nth-child(3) .stat-icon{animation-delay:-1.6s}
+.stat:nth-child(4) .stat-icon{animation-delay:-2.4s}
+@keyframes iconPop{0%,82%,100%{transform:translateY(0) rotate(0) scale(1)}88%{transform:translateY(-5px) rotate(-8deg) scale(1.08)}94%{transform:translateY(0) rotate(7deg) scale(1)}}
+.dashboard-heading .eyebrow{animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.65}50%{opacity:1;text-shadow:0 0 9px #a8d66c}}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+@media(prefers-reduced-motion:reduce){.ambient,.hero-leaf,.brandlogo,.stat-icon,.dashboard-heading .eyebrow{animation:none!important}}
+
 </style></head><body>
 <div class="ambient" aria-hidden="true"><span class="bubble"></span><span class="bubble"></span><span class="bubble"></span><span class="bubble"></span><span class="bubble"></span></div>
 <header class="hero"><div class="brandrow"><img class="brandlogo" src="logo.webp" alt="Maskot panda MATCHA"><div class="brandcopy"><div class="brand">HELLO.MATCHA</div><div class="sub">MATCHA • SMART POS</div><div class="headernote">Kasir offline · Cepat · Data tersimpan di perangkat</div></div></div><span class="hero-leaf leaf-one">✦</span><span class="hero-leaf leaf-two">✧</span></header>

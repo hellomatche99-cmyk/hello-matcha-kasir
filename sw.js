@@ -1,4 +1,4 @@
-const CACHE = "matche-pos-v5-matcha-dashboard";
+const CACHE = "matche-pos-v6-visible-motion";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./logo.webp", "./leci.webp", "./strawberry.webp", "./coklat.webp", "./coconut.webp", "./oreo.webp", "./signature.webp"];
 self.addEventListener("install", event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("fetch", event => {

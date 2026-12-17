@@ -32,3 +32,10 @@ Aplikasi ini adalah PWA, bukan file IPA/App Store.
 
 CATATAN PEMBARUAN DESAIN v5
 Dashboard sekarang menggunakan layout hijau-matcha dengan logo panda, kartu statistik berikon, pemilih tanggal, dan panel aktivitas/laba. Service worker v5 memakai strategi network-first untuk halaman HTML agar update GitHub Pages lebih cepat terbaca. Unggah ulang seluruh isi ZIP ke root repository, jangan hanya index.html.
+
+
+VERSI 4 - ANIMASI TERLIHAT
+- Cache Service Worker diperbarui ke v6.
+- Lapisan gelembung dipindah ke atas latar agar terlihat.
+- Maskot, ornamen, ikon statistik, dan kilau judul diberi animasi lebih jelas.
+- Tetap menghormati pengaturan Reduce Motion perangkat.
