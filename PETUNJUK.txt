@@ -1,0 +1,11 @@
+HELLO.MATCHA Kasir untuk iPhone (PWA)
+
+Isi folder ini adalah source aplikasi web offline. Agar bisa dipasang di iPhone sebagai ikon aplikasi:
+1. Unggah seluruh isi folder ke hosting HTTPS (misalnya GitHub Pages).
+2. Buka alamat situs tersebut melalui Safari di iPhone.
+3. Tekan tombol Bagikan -> Add to Home Screen / Tambahkan ke Layar Utama.
+4. Buka ikon HELLO.MATCHA dari Home Screen. Setelah pertama kali dimuat, aplikasi dapat bekerja offline.
+
+Data transaksi, produk, dan pengeluaran disimpan secara lokal di browser iPhone (localStorage). Jangan hapus data Safari atau aplikasi sebelum membuat cadangan melalui menu Laporan.
+
+Ini belum berupa file IPA/App Store. PWA dipilih karena dapat dipasang di Home Screen tanpa proses signing App Store.

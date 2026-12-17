@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#234b37"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>HELLO.MATCHA Kasir</title>
+<style>
+:root{--green:#234b37;--sage:#dce9dd;--mint:#f2f7f0;--ink:#203329;--muted:#718078;--line:#e3ebe3}
+*{box-sizing:border-box}body{margin:0;background:#f6f8f4;color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:86px}
+header{background:var(--green);color:white;padding:22px 18px 18px;border-radius:0 0 24px 24px}
+.brand{font-size:22px;font-weight:800;letter-spacing:.4px}.sub{opacity:.78;font-size:12px;margin-top:4px}
+main{padding:16px;max-width:720px;margin:auto}.page{display:none}.page.active{display:block}
+h2{font-size:18px;margin:8px 0 14px}.muted{color:var(--muted);font-size:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 3px 12px #1b3a2510}
+.stat b{display:block;font-size:20px;margin-top:6px}.stat span{font-size:12px;color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.products{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.product{border:1px solid var(--line);border-radius:14px;padding:9px;background:white;text-align:left;color:var(--ink);min-height:84px;overflow:hidden}
+.product-photo{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;margin-bottom:8px;display:block}
+.no-photo{height:105px;border-radius:10px;background:linear-gradient(145deg,#e5efe2,#b8d0b5);display:grid;place-items:center;color:#54745b;font-weight:800;letter-spacing:1px;margin-bottom:8px}
+.product b{display:block;font-size:14px}.product small{color:var(--muted)}
+button,input,select{font:inherit}button{cursor:pointer}.primary{background:var(--green);color:white;border:0;border-radius:12px;padding:12px 15px;font-weight:700}.secondary{background:var(--sage);color:var(--green);border:0;border-radius:12px;padding:10px 12px;font-weight:700}.danger{background:#fff0ed;color:#a43e2b;border:0;border-radius:10px;padding:8px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);margin:5px 0 12px}
+label{font-size:12px;color:var(--muted)}.cartline,.historyline{padding:11px 0;border-bottom:1px solid var(--line)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:3}
+nav button{border:0;background:none;color:var(--muted);font-size:10px;padding:5px 7px}nav button.active{color:var(--green);font-weight:800}
+nav i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
+.total{font-size:24px;font-weight:800;color:var(--green)}.empty{text-align:center;padding:22px;color:var(--muted)}
+</style></head><body>
+<header><div class="brand">HELLO.MATCHA</div><div class="sub">Kasir sederhana • Offline • Data tersimpan di iPhone</div></header>
+<main>
+<section id="dashboard" class="page active">
+<h2>Ringkasan hari ini</h2><div class="stats">
+<div class="card stat"><span>Omzet hari ini</span><b id="todayRevenue">Rp0</b></div>
+<div class="card stat"><span>Gelas terjual</span><b id="todayCups">0</b></div>
+<div class="card stat"><span>Total transaksi</span><b id="todayOrders">0</b></div>
+<div class="card stat"><span>Pengeluaran hari ini</span><b id="todayExpense">Rp0</b></div>
+</div><div class="card" style="margin-top:12px"><div class="row"><b>Transaksi terakhir</b><button class="secondary" onclick="showPage('reports')">Lihat laporan</button></div><div id="recent"></div></div>
+</section>
+<section id="cashier" class="page">
+<h2>Kasir</h2><div class="products" id="productGrid"></div>
+<div class="card" style="margin-top:14px"><b>Keranjang</b><div id="cart"><div class="empty">Belum ada produk dipilih</div></div>
+<div class="row" style="margin-top:12px"><span>Total</span><span class="total" id="cartTotal">Rp0</span></div>
+<label>Metode pembayaran</label><select id="payment"><option>Tunai</option><option>QRIS</option><option>Transfer</option></select>
+<button class="primary" style="width:100%" onclick="checkout()">Simpan transaksi</button></div>
+</section>
+<section id="products" class="page">
+<h2>Daftar produk</h2><div id="productList"></div>
+<div class="card" style="margin-top:12px"><b>Tambah / ubah produk</b><input id="pname" placeholder="Nama produk"><input id="pprice" type="number" inputmode="numeric" placeholder="Harga jual (angka)"><input id="pcost" type="number" inputmode="numeric" placeholder="Modal per gelas (opsional)"><button class="primary" onclick="saveProduct()">Simpan produk</button></div>
+</section>
+<section id="expenses" class="page">
+<h2>Pengeluaran</h2><div class="card"><label>Keterangan</label><input id="expenseName" placeholder="Contoh: beli susu"><label>Nominal (Rp)</label><input id="expenseAmount" type="number" inputmode="numeric" placeholder="Nominal"><button class="primary" onclick="addExpense()">Simpan pengeluaran</button></div><div class="card" style="margin-top:12px"><b>Riwayat pengeluaran</b><div id="expenseList"></div></div>
+</section>
+<section id="reports" class="page">
+<h2>Laporan penjualan</h2><div class="stats"><div class="card stat"><span>Total omzet</span><b id="allRevenue">Rp0</b></div><div class="card stat"><span>Total gelas</span><b id="allCups">0</b></div><div class="card stat"><span>Pengeluaran</span><b id="allExpense">Rp0</b></div><div class="card stat"><span>Estimasi laba kotor</span><b id="grossProfit">Rp0</b></div></div><div class="card" style="margin-top:12px"><div class="row"><b>Riwayat transaksi</b><button class="secondary" onclick="exportCSV()">Ekspor CSV</button></div><div id="history"></div></div><button class="danger" style="margin-top:14px" onclick="backup()">Cadangkan data (JSON)</button><p class="muted">Simpan cadangan sebelum mengganti atau menghapus aplikasi.</p>
+</section>
+</main>
+<nav>
+<button class="active" data-page="dashboard" onclick="showPage('dashboard')"><i>⌂</i>Home</button>
+<button data-page="cashier" onclick="showPage('cashier')"><i>＋</i>Kasir</button>
+<button data-page="products" onclick="showPage('products')"><i>▦</i>Produk</button>
+<button data-page="expenses" onclick="showPage('expenses')"><i>−</i>Biaya</button>
+<button data-page="reports" onclick="showPage('reports')"><i>▤</i>Laporan</button>
+</nav>
+<script>
+const defaults=[["Matcha Signature",10000],["Matcha Leci",13000],["Matcha Oreo",15000],["Coklat Matcha",13000],["Strawberry Matcha",13000],["Coconut Matcha",13000],["Es Teh Solo",3000],["Es Teh Nutrisari",5000]];
+const productImages={"Matcha Signature":"signature.webp","Matcha Leci":"leci.webp","Matcha Oreo":"oreo.webp","Coklat Matcha":"coklat.webp","Strawberry Matcha":"strawberry.webp","Coconut Matcha":"coconut.webp"};
+const load=(k,d)=>JSON.parse(localStorage.getItem(k)||"null")??d;
+let products=load("hm_products",defaults.map(([name,price])=>({name,price,cost:0}))), sales=load("hm_sales",[]), expenses=load("hm_expenses",[]), cart={};
+const money=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
+const today=()=>new Date().toLocaleDateString("en-CA");
+function persist(){localStorage.setItem("hm_products",JSON.stringify(products));localStorage.setItem("hm_sales",JSON.stringify(sales));localStorage.setItem("hm_expenses",JSON.stringify(expenses));}
+function showPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));render();}
+function render(){
+ document.getElementById("productGrid").innerHTML=products.map((p,i)=>`<button class="product" onclick="addCart(${i})">${productImages[p.name]?`<img class="product-photo" src="${productImages[p.name]}" alt="${p.name}">`:`<div class="no-photo">HELLO.MATCHA</div>`}<b>${p.name}</b><small>${money(p.price)} · + ke keranjang</small></button>`).join("");
+ document.getElementById("productList").innerHTML=products.map((p,i)=>`<div class="historyline row"><div><b>${p.name}</b><div class="muted">${money(p.price)} · Modal ${money(p.cost)}</div></div><button class="secondary" onclick="editProduct(${i})">Edit</button></div>`).join("");
+ const daySales=sales.filter(s=>s.date===today()), dayExp=expenses.filter(e=>e.date===today());
+ const sum=arr=>arr.reduce((a,x)=>a+x.total,0);
+ document.getElementById("todayRevenue").textContent=money(sum(daySales));document.getElementById("todayCups").textContent=daySales.reduce((a,s)=>a+s.items.reduce((b,x)=>b+x.qty,0),0);document.getElementById("todayOrders").textContent=daySales.length;document.getElementById("todayExpense").textContent=money(dayExp.reduce((a,e)=>a+e.amount,0));
+ document.getElementById("allRevenue").textContent=money(sum(sales));document.getElementById("allCups").textContent=sales.reduce((a,s)=>a+s.items.reduce((b,x)=>b+x.qty,0),0);document.getElementById("allExpense").textContent=money(expenses.reduce((a,e)=>a+e.amount,0));
+ const cost=sales.reduce((a,s)=>a+s.items.reduce((b,x)=>b+x.qty*x.cost,0),0);document.getElementById("grossProfit").textContent=money(sum(sales)-cost);
+ document.getElementById("recent").innerHTML=daySales.slice(-4).reverse().map(s=>`<div class="historyline row"><span>${s.time} · ${s.payment}</span><b>${money(s.total)}</b></div>`).join("")||'<div class="empty">Belum ada transaksi hari ini</div>';
+ document.getElementById("history").innerHTML=sales.slice().reverse().map(s=>`<div class="historyline"><div class="row"><b>${s.date} ${s.time}</b><b>${money(s.total)}</b></div><div class="muted">${s.items.map(x=>x.name+" × "+x.qty).join(", ")} · ${s.payment}</div></div>`).join("")||'<div class="empty">Belum ada transaksi</div>';
+ document.getElementById("expenseList").innerHTML=expenses.slice().reverse().map(e=>`<div class="historyline row"><span>${e.date} · ${e.name}</span><b>${money(e.amount)}</b></div>`).join("")||'<div class="empty">Belum ada pengeluaran</div>';
+ renderCart();
+}
+function addCart(i){let p=products[i];cart[i]=(cart[i]||0)+1;renderCart();}
+function renderCart(){let keys=Object.keys(cart);document.getElementById("cart").innerHTML=keys.length?keys.map(k=>{let p=products[k];return `<div class="cartline row"><span>${p.name}<br><small>${money(p.price)} × ${cart[k]}</small></span><span><button class="secondary" onclick="changeQty(${k},-1)">−</button> ${cart[k]} <button class="secondary" onclick="changeQty(${k},1)">＋</button></span></div>`}).join(""):'<div class="empty">Belum ada produk dipilih</div>';document.getElementById("cartTotal").textContent=money(keys.reduce((a,k)=>a+products[k].price*cart[k],0));}
+function changeQty(i,n){cart[i]+=n;if(cart[i]<=0)delete cart[i];renderCart();}
+function checkout(){let keys=Object.keys(cart);if(!keys.length){alert("Pilih produk terlebih dahulu.");return;}let items=keys.map(k=>({name:products[k].name,qty:cart[k],price:products[k].price,cost:products[k].cost||0}));sales.push({date:today(),time:new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}),payment:document.getElementById("payment").value,items,total:items.reduce((a,x)=>a+x.qty*x.price,0)});cart={};persist();render();alert("Transaksi berhasil disimpan.");}
+function saveProduct(){let name=document.getElementById("pname").value.trim(),price=+document.getElementById("pprice").value,cost=+document.getElementById("pcost").value;if(!name||price<=0){alert("Isi nama dan harga yang benar.");return;}products.push({name,price,cost:cost||0});["pname","pprice","pcost"].forEach(id=>document.getElementById(id).value="");persist();render();}
+function editProduct(i){let p=products[i],name=prompt("Nama produk",p.name);if(name===null)return;let price=Number(prompt("Harga jual",p.price));if(!name.trim()||price<=0)return;let cost=Number(prompt("Modal per gelas",p.cost));products[i]={name:name.trim(),price,cost:cost||0};persist();render();}
+function addExpense(){let name=document.getElementById("expenseName").value.trim(),amount=+document.getElementById("expenseAmount").value;if(!name||amount<=0){alert("Isi keterangan dan nominal.");return;}expenses.push({name,amount,date:today()});persist();document.getElementById("expenseName").value="";document.getElementById("expenseAmount").value="";render();}
+function exportCSV(){let rows=[["Tanggal","Jam","Pembayaran","Produk","Jumlah","Total"]];sales.forEach(s=>s.items.forEach(i=>rows.push([s.date,s.time,s.payment,i.name,i.qty,i.qty*i.price])));let csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\\n");download("laporan-hello-matcha.csv",csv,"text/csv");}
+function backup(){download("cadangan-hello-matcha.json",JSON.stringify({products,sales,expenses},null,2),"application/json");}
+function download(name,data,type){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);}
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js");
+</script></body></html>
