@@ -15,7 +15,7 @@ h2{font-size:18px;margin:8px 0 14px}.muted{color:var(--muted);font-size:12px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 3px 12px #1b3a2510}
 .stat b{display:block;font-size:20px;margin-top:6px}.stat span{font-size:12px;color:var(--muted)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}.products{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.product{border:1px solid var(--line);border-radius:14px;padding:9px;background:white;text-align:left;color:var(--ink);min-height:84px;overflow:hidden}
+.product{touch-action:manipulation;-webkit-tap-highlight-color:rgba(35,75,55,.16);user-select:none;-webkit-user-select:none;border:1px solid var(--line);border-radius:14px;padding:9px;background:white;text-align:left;color:var(--ink);min-height:84px;overflow:hidden}
 .product-photo{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;margin-bottom:8px;display:block}
 .no-photo{height:105px;border-radius:10px;background:linear-gradient(145deg,#e5efe2,#b8d0b5);display:grid;place-items:center;color:#54745b;font-weight:800;letter-spacing:1px;margin-bottom:8px}
 .product b{display:block;font-size:14px}.product small{color:var(--muted)}
@@ -72,7 +72,7 @@ const today=()=>new Date().toLocaleDateString("en-CA");
 function persist(){localStorage.setItem("hm_products",JSON.stringify(products));localStorage.setItem("hm_sales",JSON.stringify(sales));localStorage.setItem("hm_expenses",JSON.stringify(expenses));}
 function showPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));render();}
 function render(){
- document.getElementById("productGrid").innerHTML=products.map((p,i)=>`<button class="product" onclick="addCart(${i})">${productImages[p.name]?`<img class="product-photo" src="${productImages[p.name]}" alt="${p.name}">`:`<div class="no-photo">HELLO.MATCHA</div>`}<b>${p.name}</b><small>${money(p.price)} · + ke keranjang</small></button>`).join("");
+ document.getElementById("productGrid").innerHTML=products.map((p,i)=>`<button type="button" class="product" onclick="addCart(${i});return false" aria-label="Tambah ${p.name} ke keranjang">${productImages[p.name]?`<img class="product-photo" src="${productImages[p.name]}" alt="${p.name}">`:`<div class="no-photo">HELLO.MATCHA</div>`}<b>${p.name}</b><small>${money(p.price)} · + ke keranjang</small></button>`).join("");
  document.getElementById("productList").innerHTML=products.map((p,i)=>`<div class="historyline row"><div><b>${p.name}</b><div class="muted">${money(p.price)} · Modal ${money(p.cost)}</div></div><button class="secondary" onclick="editProduct(${i})">Edit</button></div>`).join("");
  const daySales=sales.filter(s=>s.date===today()), dayExp=expenses.filter(e=>e.date===today());
  const sum=arr=>arr.reduce((a,x)=>a+x.total,0);
