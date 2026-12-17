@@ -1,24 +1,30 @@
-MATCHÉ / HELLO.MATCHA KASIR — PWA iPhone
+HELLO.MATCHA — KASIR PWA iPhone
 
 CARA MEMASANG / MEMPERBARUI
 1. Ekstrak ZIP ini.
-2. Unggah seluruh isi folder (termasuk logo.webp, index.html, sw.js, manifest, ikon, dan foto produk) ke root repository GitHub Pages.
-3. Jika diminta, pilih Replace files / commit perubahan ke branch main.
+2. Unggah seluruh isi folder ke root repository GitHub Pages (termasuk index.html, logo.webp, sw.js, manifest, ikon, dan foto produk).
+3. Commit perubahan ke branch yang dipakai GitHub Pages.
 4. Tunggu GitHub Pages selesai menerbitkan perubahan.
-5. Buka situs di Safari dan refresh. Jika aplikasi masih menampilkan versi lama, tutup tab Safari lalu buka kembali; service worker versi baru akan mengganti cache lama.
+5. Buka kembali situs di Safari. Cache aplikasi diperbarui dengan versi service worker baru. Jika masih terlihat versi lama, tutup tab Safari lalu buka lagi.
 6. Untuk memasang sebagai aplikasi iPhone: Safari > Bagikan > Tambahkan ke Layar Utama.
 
-FITUR
-- Dashboard omzet, gelas terjual, transaksi, pengeluaran, dan estimasi laba.
-- Kasir dengan keranjang, tambah/kurangi jumlah, metode pembayaran Tunai/QRIS/Transfer.
-- Kelola produk: tambah, edit, hapus harga dan modal.
-- Kelola pengeluaran dan hapus catatan pengeluaran.
-- Laporan seluruh transaksi, filter tanggal, ekspor CSV.
-- Hapus satu transaksi atau seluruh riwayat dengan konfirmasi; angka laporan otomatis dihitung ulang.
-- Cadangkan data ke JSON dan pulihkan dari file JSON.
-- Desain baru MATCHÉ, logo panda, animasi latar ringan, dan tampilan responsif.
+PEMBARUAN DESAIN
+- Logo panda MATCHA tampil lebih besar dengan animasi mengambang yang lembut.
+- Latar cream-matcha, kartu dengan gradasi halus, dan transisi antarlaman.
+- Tulisan keterangan kasir/offline/penyimpanan di header dihilangkan.
+- Animasi latar dan micro-interaction tombol/kartu dibuat ringan.
 
-PENTING TENTANG DATA
-Data tersimpan lokal di browser/perangkat (localStorage), bukan otomatis tersinkron ke perangkat lain. Sebelum mengganti aplikasi, hapus data browser, atau pindah perangkat, buka Laporan > Cadangkan JSON. Pulihkan cadangan melalui Laporan > Pulihkan JSON.
+FITUR APLIKASI
+- Dashboard omzet, gelas terjual, transaksi, pengeluaran, dan estimasi laba.
+- Kasir dengan keranjang, kuantitas, dan pembayaran Tunai/QRIS/Transfer.
+- Kelola produk: tambah, edit, dan hapus produk.
+- Kelola pengeluaran dan hapus catatan pengeluaran.
+- Laporan transaksi, filter tanggal, dan ekspor CSV.
+- Hapus satu transaksi dengan konfirmasi.
+- Hapus semua laporan: menghapus seluruh riwayat transaksi DAN pengeluaran; daftar produk tetap tersimpan.
+- Cadangkan data JSON dan pulihkan dari file JSON.
+
+PENTING TENTANG PENGHAPUSAN & DATA
+Sebelum memilih “Hapus semua laporan”, buat cadangan melalui Laporan > Cadangkan JSON jika data mungkin diperlukan lagi. Penghapusan semua laporan bersifat permanen pada perangkat ini sampai dipulihkan dari cadangan. Data disimpan lokal di browser/perangkat (localStorage), tidak otomatis tersinkron ke perangkat lain.
 
 Aplikasi ini adalah PWA, bukan file IPA/App Store.
