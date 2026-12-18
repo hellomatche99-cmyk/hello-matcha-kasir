@@ -39,3 +39,12 @@ VERSI 4 - ANIMASI TERLIHAT
 - Lapisan gelembung dipindah ke atas latar agar terlihat.
 - Maskot, ornamen, ikon statistik, dan kilau judul diberi animasi lebih jelas.
 - Tetap menghormati pengaturan Reduce Motion perangkat.
+
+
+VERSI 7 - ANIMASI KERANJANG PREMIUM
+- Saat produk dipilih, kartu memberi kilau dan label centang "Masuk keranjang".
+- Foto produk terbang menuju judul keranjang dengan efek mengecil.
+- Notifikasi sukses muncul dengan centang pop dan panda melompat.
+- Jumlah item keranjang membesar sesaat dan panel keranjang berdenyut.
+- Animasi menghormati pengaturan Reduce Motion perangkat.
+- Cache Service Worker diperbarui ke v7 agar file baru dimuat.
