@@ -48,3 +48,13 @@ VERSI 7 - ANIMASI KERANJANG PREMIUM
 - Jumlah item keranjang membesar sesaat dan panel keranjang berdenyut.
 - Animasi menghormati pengaturan Reduce Motion perangkat.
 - Cache Service Worker diperbarui ke v7 agar file baru dimuat.
+
+
+VERSI 8 - LOGO BARU & MENU PREMIUM
+- Logo resmi Matché panda + minuman matcha menggantikan logo lama; latar putih dihilangkan agar menyatu dengan header.
+- Logo diberi animasi floating dan glow lembut, plus indikator status siap digunakan.
+- Halaman kasir didesain ulang dengan judul menu, kolom pencarian modern, label menu, kartu produk premium, dan tombol tambah berbentuk bulat.
+- Foto produk, harga, dan fungsi keranjang tetap terhubung ke data kasir yang sudah ada.
+- Ikon aplikasi dan nama PWA diperbarui mengikuti logo Matché.
+- Cache Service Worker dinaikkan ke v8 agar update tidak tertahan cache lama.
+- Seluruh fitur kasir, produk, biaya, laporan, dan animasi keranjang versi 7 dipertahankan.
